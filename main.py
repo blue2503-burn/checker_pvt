@@ -4,8 +4,18 @@ import requests
 from config import API_URL,HEADERS,PAYLOAD
 from notifier import send
 
-r=requests.post(API_URL,headers=HEADERS,json=PAYLOAD,timeout=30)
-data=r.json()
+r = requests.post(API_URL, headers=HEADERS, json=PAYLOAD, timeout=30)
+
+print("=" * 60)
+print("Status Code:", r.status_code)
+print("Content-Type:", r.headers.get("content-type"))
+print("=" * 60)
+print(r.text[:1500])
+print("=" * 60)
+
+r.raise_for_status()
+
+data = r.json()
 
 dates={d["dt"] for d in data["output"]["days"]}
 
